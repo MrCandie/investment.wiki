@@ -49,9 +49,44 @@ This API covers authentication, user and profile management, transactions, dashb
 ##### `npm install axios`
 ##### `import axios from axios`
 `const data = {`
-`name,email, password`
+`name ,email, password`
 `}`
 ##### ` async function register(data) {`
  ##### `const response = await axios.post(`https://maeve.onrender.com/api/v1/users/register`, data);`
+ ##### `return response.data;`
+##### `}`
+
+# FORGOT PASSWORD
+| Request Method | POST
+--- | --- |
+| email | REQUIRED
+| URL | https://maeve.onrender.com/api/v1/users/forgot-password
+
+# EXAMPLE
+##### `npm install axios`
+##### `import axios from axios`
+`const data = {`
+`email,`
+`}`
+##### ` async function forgotPassword(data) {`
+ ##### `const response = await axios.post(`https://maeve.onrender.com/api/v1/users/forgot-password`, data);`
+ ##### `return response.data;`
+##### `}`
+
+# RESET PASSWORD
+| Request Method | PATCH
+--- | --- |
+| password | REQUIRED
+|passwordConfirm | REQUIRED
+| URL | https://maeve.onrender.com/api/v1/users/reset-password
+
+# EXAMPLE
+##### `npm install axios`
+##### `import axios from axios`
+`const data = {`
+`password, passwordConfirm,`
+`}`
+##### ` async function resetPassword(data) {`
+ ##### `const response = await axios.patch(`https://maeve.onrender.com/api/v1/users/reset-password`, data);`
  ##### `return response.data;`
 ##### `}`
