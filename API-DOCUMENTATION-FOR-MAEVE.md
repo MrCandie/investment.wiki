@@ -1,12 +1,21 @@
 # Table of content
 * [Overview](#Overview)
 * [Features](#Features)
+### [Authentication](#AUTHENTICATION)
 * [Login](#Login)
  * [Sign Up](#SIGN-UP)
+ * [Update Password](#UPDATE-PASSWORD)
+ * [Forgot Password](#FORGOT-PASSWORD)
+ * [Reset Password](#RESET-PASSWORD)
+### [WALLET](#WALLET)
+* [Initialize Wallet](#INITIALIZE-WALLET)
+
+
 
 # Overview
 This API covers authentication, user and profile management, transactions, dashboard management, and referral system management
 
+# AUTHENTICATION
 | Request Type | Authentication | Method | AUTHORIZATION
 --- | --- | --- | ---
 | Login | /login | POST | NONE
@@ -88,5 +97,56 @@ This API covers authentication, user and profile management, transactions, dashb
 `}`
 ##### ` async function resetPassword(data) {`
  ##### `const response = await axios.patch(`https://maeve.onrender.com/api/v1/users/reset-password`, data);`
+ ##### `return response.data;`
+##### `}`
+
+# UPDATE PASSWORD
+| Request Method | PATCH
+--- | --- |
+| currentPassword | REQUIRED
+| password | REQUIRED
+| passwordConfirm | REQUIRED
+| URL | https://maeve.onrender.com/api/v1/users/updatePassword
+
+# EXAMPLE
+##### `npm install axios`
+##### `import axios from axios`
+`const data = {`
+`currentPassword, password, passwordConfirm,`
+`}`
+##### ` async function updatePassword(data) {`
+ ##### `const response = await axios.patch(`https://maeve.onrender.com/api/v1/users/updatePassword`, data);`
+ ##### `return response.data;`
+##### `}`
+
+# WALLET
+| Request Type | WALLET | Method | AUTHORIZATION
+--- | --- | --- | ---
+| Initialize Wallet | /wallets/userId | POST | BEARER TOKEN
+| Get Wallet | /wallets/userId | GET | BEARER TOKEN
+| Update Wallet | /wallets/userId | PATCH | BEARER TOKEN
+
+# INITIALIZE WALLET
+| Request Method | POST
+--- | --- |
+| bitcoin | REQUIRED
+| ethereum | REQUIRED
+| litecoin | REQUIRED
+| usdt | REQUIRED
+| AUTHORIZATION | BEARER TOKEN
+| URL | https://maeve.onrender.com/api/v1/wallets/userId
+
+# EXAMPLE
+##### `npm install axios`
+##### `import axios from axios`
+`const data = {`
+`bitcoin, ethereum, litecoin, usdt`
+`}`
+##### ` async function initializeWallet(data) {`
+ ##### `const response = await axios.post(`https://maeve.onrender.com/api/v1/wallets/userId`, data, {
+   #####  headers: {`
+     ##### ` Authorization: `Bearer ${token}`,
+    },
+  });`
  ##### `return response.data;`
 ##### `}`
